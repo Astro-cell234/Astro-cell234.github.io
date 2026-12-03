@@ -132,9 +132,7 @@
     background: url(DRENCH-LAVA-FACEBUTTONS.png);
 }
 
-.ds4 .button.pressed {
-    background-position-y: 58px;
-}
+
 
 .ds4 .a {
     background-position: 0 0;
@@ -171,13 +169,7 @@
     width: 106px;
 }
 
-.ds4 .stick.pressed.left {
-    background-position-x: 216px;
-}
 
-.ds4 .stick.pressed.right {
-    background-position-x: 106px;
-}
 
 .ds4 .stick.right {
     left: 289px;
@@ -226,8 +218,52 @@
     background-position: 69px 0;
 }
 
-.ds4 .face.pressed {
+/* Pressed image sits on top, invisible until pressed */
+.ds4 .button::after,
+.ds4 .face::after,
+.ds4 .stick::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: inherit;
+    background-repeat: inherit;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+/* Face buttons */
+.ds4 .button::after {
+    background-position-x: inherit;
+    background-position-y: 58px;
+}
+
+/* D-pad */
+.ds4 .face::after {
+    background-position-x: inherit;
     background-position-y: 69px;
 }
 
+/* Joysticks */
+.ds4 .stick.left::after  { background-position: 216px 0; }
+.ds4 .stick.right::after { background-position: 106px 0; }
+
+/* Fade in when pressed */
+.ds4 .button.pressed::after,
+.ds4 .face.pressed::after,
+.ds4 .stick.pressed::after {
+    opacity: 1;
+}
+
+/* Triggers */
+.ds4 .trigger {
+    transition: opacity 0.15s ease;
+}
+
+/* Bumpers fade in on press, out on release */
+.ds4 .bumper {
+    transition: opacity 0.15s ease;
+}
 /*END PS5 Controller Styling*/
