@@ -5,7 +5,7 @@
     width: 1000px;
     height: 600px;
     overflow: hidden;
-    background: url(xbox-assets/base.svg) no-repeat 0 0 / 100% 100%;
+    background: url(ezgif.com-webp-maker.webp) no-repeat 0 0 / 100% 100%;
 }
 
 .xbox.white        { background-image: url(xbox-assets/base-white.svg); }
@@ -39,8 +39,8 @@
 
 .xbox .pressed { opacity: 1; }
 
-/* Triggers (if your JS sets opacity directly for analog, that still works) */
-.xbox .trigger.left  { background-image: url(xbox-assets/trigger-left.svg); }
+/* Triggers */
+.xbox .trigger.left  { background-image: url(8K TARANTULA BASE STYING MIKEY-lt-pressed.png); }
 .xbox .trigger.right { background-image: url(xbox-assets/trigger-right.svg); }
 
 /* Bumpers */
