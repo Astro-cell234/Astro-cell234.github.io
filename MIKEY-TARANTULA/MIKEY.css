@@ -1,0 +1,76 @@
+/*BEGIN Xbox One Controller Styling*/
+
+.controller.xbox {
+    position: relative;
+    width: 1000px;
+    height: 600px;
+    overflow: hidden;
+    background: url(xbox-assets/base.svg) no-repeat 0 0 / 100% 100%;
+}
+
+.xbox.white        { background-image: url(xbox-assets/base-white.svg); }
+.xbox.disconnected { background-image: url(xbox-assets/disconnected.svg); }
+.xbox.disconnected div { display: none; }
+
+/* Containers are just full-canvas wrappers */
+.xbox .triggers, .xbox .bumpers, .xbox .arrows,
+.xbox .abxy, .xbox .sticks, .xbox .dpad {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1000px;
+    height: 600px;
+    pointer-events: none;
+}
+
+/* Every part is a hidden overlay that appears when pressed */
+.xbox .trigger, .xbox .bumper, .xbox .quadrant,
+.xbox .back, .xbox .start, .xbox .button,
+.xbox .stick, .xbox .face {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1000px;
+    height: 600px;
+    background: no-repeat 0 0 / 100% 100%;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.xbox .pressed { opacity: 1; }
+
+/* Triggers (if your JS sets opacity directly for analog, that still works) */
+.xbox .trigger.left  { background-image: url(xbox-assets/trigger-left.svg); }
+.xbox .trigger.right { background-image: url(xbox-assets/trigger-right.svg); }
+
+/* Bumpers */
+.xbox .bumper.left  { background-image: url(xbox-assets/bumper-left.svg); }
+.xbox .bumper.right { background-image: url(xbox-assets/bumper-right.svg); }
+
+/* Player quadrants */
+.xbox .p0 { background-image: url(xbox-assets/quadrant-1.svg); }
+.xbox .p1 { background-image: url(xbox-assets/quadrant-2.svg); }
+.xbox .p2 { background-image: url(xbox-assets/quadrant-3.svg); }
+.xbox .p3 { background-image: url(xbox-assets/quadrant-4.svg); }
+
+/* Back / Start */
+.xbox .back  { background-image: url(xbox-assets/back.svg); }
+.xbox .start { background-image: url(xbox-assets/start.svg); }
+
+/* Face buttons */
+.xbox .a { background-image: url(xbox-assets/a.svg); }
+.xbox .b { background-image: url(xbox-assets/b.svg); }
+.xbox .x { background-image: url(xbox-assets/x.svg); }
+.xbox .y { background-image: url(xbox-assets/y.svg); }
+
+/* Sticks */
+.xbox .stick.left  { background-image: url(xbox-assets/stick-left.svg); }
+.xbox .stick.right { background-image: url(xbox-assets/stick-right.svg); }
+
+/* D-pad */
+.xbox .face.up    { background-image: url(xbox-assets/dpad-up.svg); }
+.xbox .face.down  { background-image: url(xbox-assets/dpad-down.svg); }
+.xbox .face.left  { background-image: url(xbox-assets/dpad-left.svg); }
+.xbox .face.right { background-image: url(xbox-assets/dpad-right.svg); }
+
+/*END Xbox One Controller Styling*/
