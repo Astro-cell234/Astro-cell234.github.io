@@ -1,10 +1,11 @@
 /*BEGIN Tarantula Controller Styling*/
 
 .controller.xbox {
-    position: absolute !important;
+    position: fixed !important;
     top: 50% !important;
     left: 50% !important;
-    margin: -300px 0 0 -500px !important; 
+    margin: 0 !important;
+    transform: translate(-50%, -50%) !important;
     width: 1000px;
     height: 600px;
     overflow: hidden;
