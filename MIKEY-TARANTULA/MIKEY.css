@@ -40,12 +40,12 @@
 .xbox .pressed { opacity: 1; }
 
 /* Triggers */
-.xbox .trigger.left  { background-image: url(8K TARANTULA BASE STYING MIKEY-lt-pressed.png); }
-.xbox .trigger.right { background-image: url(xbox-assets/trigger-right.svg); }
+.xbox .trigger.left  { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-lt-pressed.png); }
+.xbox .trigger.right { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-rt-pressed.png); }
 
 /* Bumpers */
-.xbox .bumper.left  { background-image: url(xbox-assets/bumper-left.svg); }
-.xbox .bumper.right { background-image: url(xbox-assets/bumper-right.svg); }
+.xbox .bumper.left  { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-lb-pressed.png); }
+.xbox .bumper.right { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-rb-pressed.png); }
 
 /* Player quadrants */
 .xbox .p0 { background-image: url(xbox-assets/quadrant-1.svg); }
@@ -54,23 +54,23 @@
 .xbox .p3 { background-image: url(xbox-assets/quadrant-4.svg); }
 
 /* Back / Start */
-.xbox .back  { background-image: url(xbox-assets/back.svg); }
-.xbox .start { background-image: url(xbox-assets/start.svg); }
+.xbox .back  { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-select.png); }
+.xbox .start { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-start.png); }
 
 /* Face buttons */
-.xbox .a { background-image: url(xbox-assets/a.svg); }
-.xbox .b { background-image: url(xbox-assets/b.svg); }
-.xbox .x { background-image: url(xbox-assets/x.svg); }
-.xbox .y { background-image: url(xbox-assets/y.svg); }
+.xbox .a { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-A-pressed.png); }
+.xbox .b { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-B-pressed.png); }
+.xbox .x { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-X-pressed.png); }
+.xbox .y { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-Y-pressed.png); }
 
 /* Sticks */
 .xbox .stick.left  { background-image: url(xbox-assets/stick-left.svg); }
 .xbox .stick.right { background-image: url(xbox-assets/stick-right.svg); }
 
 /* D-pad */
-.xbox .face.up    { background-image: url(xbox-assets/dpad-up.svg); }
-.xbox .face.down  { background-image: url(xbox-assets/dpad-down.svg); }
-.xbox .face.left  { background-image: url(xbox-assets/dpad-left.svg); }
-.xbox .face.right { background-image: url(xbox-assets/dpad-right.svg); }
+.xbox .face.up    { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-updpad-pressed.png); }
+.xbox .face.down  { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-downdpad-pressed.png); }
+.xbox .face.left  { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-leftdpad-pressed.png); }
+.xbox .face.right { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-rightdpad-pressed.png); }
 
 /*END Xbox One Controller Styling*/
