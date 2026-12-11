@@ -1,11 +1,19 @@
 /*BEGIN Tarantula Controller Styling*/
 
 .controller.xbox {
-    position: relative;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    margin: -300px 0 0 -500px !important; 
     width: 1000px;
     height: 600px;
     overflow: hidden;
     background: url(ezgif.com-webp-maker.webp) no-repeat 0 0 / 100% 100%;
+}
+
+
+.xbox.half {
+    margin-top: -300px !important;
 }
 
 .xbox.white        { background-image: url(xbox-assets/base-white.svg); }
