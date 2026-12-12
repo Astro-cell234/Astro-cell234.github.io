@@ -1,0 +1,504 @@
+ <!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>MIKEY-TARANTULA Overlay</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      background: transparent !important;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .stage {
+      position: relative;
+      width: 1000px;
+      height: 600px;
+      background: transparent;
+    }
+
+    #gamepadFrame {
+      position: absolute;
+      inset: 0;
+      width: 1000px;
+      height: 600px;
+      border: none;
+      background: transparent !important;
+      z-index: 1;
+    }
+
+    #overlayCanvas {
+      position: absolute;
+      inset: 0;
+      width: 1000px;
+      height: 600px;
+      background: transparent;
+      pointer-events: none;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <iframe
+      id="gamepadFrame"
+      src="https://overlay.gamepadviewer.com/?p=1&editcss=https%3A%2F%2FAstro-cell234.github.io%2FMIKEY-TARANTULA%2FMIKEY.css"
+      allow="gamepad *"
+      allowtransparency="true"
+    ></iframe>
+    <canvas id="overlayCanvas" width="1000" height="600"></canvas>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("overlayCanvas");
+    const ctx = canvas.getContext("2d");
+
+    // --- INDIVIDUELLE SETTINGS FÜR LINKEN (L) UND RECHTEN (R) STICK ---
+    const SETTINGS = {
+      left: {
+        axisX: 0,
+        axisY: 1,
+        clickButtonIndex: 10,         
+        centerX: 379,
+        centerY: 319,
+        maxDistance: 45,
+        dotSize: 10,
+        useStickImage: false,
+        stickImageUrl: "",
+        clickStickImageUrl: "",
+        dotColor: "#c1a847",
+        clickDotColor: "#ffffff",
+        stickTilt: false,
+        tiltThreshold: 0.25,
+        tiltStrength: 0.10,
+        fixedLine: true,             
+        lineThickness: 4,
+        brushSize: 2,
+        trailColor: "#c1a847",
+        clickTrailColor: "#ffffff",
+
+        rgb: false,
+        rgbSpeed: 0.5,
+
+        multiColorFade: false,
+        fadeColors: ["#ff0000", "#ff7700", "#ffee00", "#00ff88", "#00aaff"],
+
+        trailGlow: true,
+
+        slowLifeMs: 5000,
+        fastLifeMs: 2000,
+        smoothing: 0.9,
+        deadzone: 0.06
+      },
+      right: {
+        axisX: 2,
+        axisY: 3,
+        clickButtonIndex: 11,         
+        centerX: 619,
+        centerY: 319,
+        maxDistance: 45,
+        dotSize: 10,
+        useStickImage: false,
+        stickImageUrl: "",
+        clickStickImageUrl: "",
+        dotColor: "#c1a847",
+        clickDotColor: "#ffffff",
+        stickTilt: false,
+        tiltThreshold: 0.25,
+        tiltStrength: 0.10,
+        fixedLine: true,             
+        lineThickness: 4,
+        brushSize: 2,
+        trailColor: "#c1a847",
+        clickTrailColor: "#ffffff",
+
+        rgb: false,
+        rgbSpeed: 0.5,
+
+        multiColorFade: false,
+        fadeColors: ["#ff0000", "#ff7700", "#ffee00", "#00ff88", "#00aaff"],
+
+        trailGlow: true,
+
+        slowLifeMs: 5000,
+        fastLifeMs: 2000,
+        smoothing: 0.9,
+        deadzone: 0.06
+
+      }
+    };
+
+    const state = {
+      left: { points: [], x: null, y: null },
+      right: { points: [], x: null, y: null }
+    };
+
+    const imageCache = new Map();
+    function getCachedImage(url) {
+      if (!url || !url.trim()) return null;
+      const cleanUrl = url.trim();
+      if (!imageCache.has(cleanUrl)) {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.src = cleanUrl;
+        imageCache.set(cleanUrl, img);
+      }
+      const img = imageCache.get(cleanUrl);
+      return (img.complete && img.naturalWidth > 0) ? img : null;
+    }
+
+    for (const side of ["left", "right"]) {
+      getCachedImage(SETTINGS[side].stickImageUrl);
+      getCachedImage(SETTINGS[side].clickStickImageUrl);
+    }
+
+    function getActiveGamepad() {
+      const gps = navigator.getGamepads ? navigator.getGamepads() : [];
+      return gps[0] || gps[1] || gps[2] || gps[3] || null;
+    }
+
+    function isButtonPressed(gp, index) {
+      if (!gp || !gp.buttons || index == null || index < 0) return false;
+      const btn = gp.buttons[index];
+      return Boolean(btn && (btn.pressed || btn.value > 0.5));
+    }
+
+    function applyDeadzone(val, dz) {
+      if (Math.abs(val) < dz) return 0;
+      return (val - Math.sign(val) * dz) / (1 - dz);
+    }
+
+    function hexToRgb(hex) {
+      const clean = (hex || "").replace("#", "").trim();
+      const num = parseInt(clean, 16);
+      if (Number.isNaN(num)) return { r: 248, g: 138, b: 47 };
+      return {
+        r: (num >> 16) & 255,
+        g: (num >> 8) & 255,
+        b: num & 255
+      };
+    }
+
+    function hslToRgb(h, s, l) {
+      const hue = ((h % 360) + 360) % 360;
+      const c = (1 - Math.abs(2 * l - 1)) * s;
+      const x = c * (1 - Math.abs(((hue / 60) % 2) - 1));
+      const m = l - c / 2;
+      let r1 = 0, g1 = 0, b1 = 0;
+
+      if (hue < 60) { r1 = c; g1 = x; }
+      else if (hue < 120) { r1 = x; g1 = c; }
+      else if (hue < 180) { g1 = c; b1 = x; }
+      else if (hue < 240) { g1 = x; b1 = c; }
+      else if (hue < 300) { r1 = x; b1 = c; }
+      else { r1 = c; b1 = x; }
+
+      return {
+        r: Math.round((r1 + m) * 255),
+        g: Math.round((g1 + m) * 255),
+        b: Math.round((b1 + m) * 255)
+      };
+    }
+
+    function getRgbColor(nowMs, speed) {
+      const sec = (nowMs || 0) / 1000;
+      const safeSpeed = Math.max(0.05, Number(speed) || 1);
+      const hue = (sec * safeSpeed * 360) % 360;
+      return hslToRgb(hue, 1.0, 0.5);
+    }
+
+    function parseFadePalette(fadeColors) {
+      let rawList = [];
+      if (Array.isArray(fadeColors)) {
+        rawList = fadeColors;
+      } else if (typeof fadeColors === "string") {
+        rawList = fadeColors.split(",");
+      }
+
+      const cleaned = rawList
+        .map(item => String(item || "").trim())
+        .filter(item => item.length > 0)
+        .slice(0, 5);
+
+      if (cleaned.length === 0) return null;
+      return cleaned.map(hexToRgb);
+    }
+
+    function samplePaletteRgb(palette, ratio) {
+      if (!palette || palette.length === 0) return null;
+      if (palette.length === 1) return palette[0];
+
+      const clamped = Math.max(0, Math.min(1, ratio));
+      const scaled = clamped * (palette.length - 1);
+      const idx0 = Math.floor(scaled);
+      const idx1 = Math.min(palette.length - 1, idx0 + 1);
+      const t = scaled - idx0;
+
+      const c0 = palette[idx0];
+      const c1 = palette[idx1];
+
+      return {
+        r: Math.round(c0.r + (c1.r - c0.r) * t),
+        g: Math.round(c0.g + (c1.g - c0.g) * t),
+        b: Math.round(c0.b + (c1.b - c0.b) * t)
+      };
+    }
+
+    function resolveColorForMode(cfg, isClicked, now, targetType = "trail", ratio = 1) {
+      if (cfg.rgb) {
+        return getRgbColor(now, cfg.rgbSpeed);
+      }
+
+      if (cfg.multiColorFade) {
+        const palette = parseFadePalette(cfg.fadeColors);
+        if (palette) {
+          return samplePaletteRgb(palette, ratio);
+        }
+      }
+
+      if (targetType === "dot") {
+        return hexToRgb(isClicked ? cfg.clickDotColor : cfg.dotColor);
+      }
+      return hexToRgb(isClicked ? cfg.clickTrailColor : cfg.trailColor);
+    }
+
+    function applyGlow(cfg, now, rgb) {
+      if (!cfg.trailGlow) {
+        ctx.shadowBlur = 0;
+        ctx.shadowColor = "transparent";
+        return 1;
+      }
+
+      const pulse = 0.5 + 0.5 * Math.sin(((now || 0) / 1000) * Math.PI * 3.5);
+      const blur = 8 + pulse * 14;
+      ctx.shadowColor = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${(0.65 + pulse * 0.3).toFixed(3)})`;
+      ctx.shadowBlur = blur;
+      return 0.85 + pulse * 0.25;
+    }
+
+    function pushSmoothedPoints(st, targetX, targetY, now, cfg, activeRgb) {
+      if (st.x === null || st.y === null) {
+        st.x = targetX;
+        st.y = targetY;
+      }
+
+      const prevX = st.x;
+      const prevY = st.y;
+
+      st.x += (targetX - st.x) * cfg.smoothing;
+      st.y += (targetY - st.y) * cfg.smoothing;
+
+      const dx = st.x - prevX;
+      const dy = st.y - prevY;
+      const dist = Math.hypot(dx, dy);
+
+      if (dist > cfg.maxDistance * 1.5) {
+        st.points = [];
+        return;
+      }
+
+      const speedNorm = Math.min(dist / (cfg.maxDistance * 0.45), 1);
+      const lifeMs = cfg.slowLifeMs - (cfg.slowLifeMs - cfg.fastLifeMs) * speedNorm;
+
+      const steps = Math.max(1, Math.min(10, Math.ceil(dist / 3)));
+      for (let s = 1; s <= steps; s++) {
+        const t = s / steps;
+        st.points.push({
+          x: prevX + dx * t,
+          y: prevY + dy * t,
+          born: now,
+          lifeMs,
+          rgb: { ...activeRgb }
+        });
+      }
+    }
+
+    function drawBrushRibbon(points, now, cfg, fallbackRgb) {
+      if (points.length < 2) return;
+
+      const palette = cfg.multiColorFade ? parseFadePalette(cfg.fadeColors) : null;
+
+      ctx.save();
+      const glowPulseMult = applyGlow(cfg, now, fallbackRgb);
+
+      for (let i = 1; i < points.length; i++) {
+        const p0 = points[i - 1];
+        const p1 = points[i];
+
+        const age1 = now - p1.born;
+        const life1 = Math.max(0, 1 - age1 / p1.lifeMs);
+        if (life1 <= 0.01) continue;
+
+        const posRatio = i / (points.length - 1);
+        const taper = Math.pow(posRatio, 1.35) * Math.pow(life1, 0.8);
+        const width = Math.max(0.8, cfg.brushSize * taper);
+        const alpha = Math.min(1, Math.pow(posRatio, 1.2) * life1 * 0.9 * glowPulseMult);
+
+        if (alpha <= 0.01) continue;
+
+        let rgb;
+        if (cfg.rgb) {
+          rgb = getRgbColor(now, cfg.rgbSpeed);
+        } else if (palette) {
+          rgb = samplePaletteRgb(palette, posRatio);
+        } else {
+          rgb = p1.rgb || fallbackRgb;
+        }
+
+        if (cfg.trailGlow) {
+          ctx.shadowColor = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.85)`;
+        }
+
+        ctx.strokeStyle = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = width;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p1.x, p1.y);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    function drawFixedLine(st, cfg, activeRgb, now) {
+      ctx.save();
+      applyGlow(cfg, now, activeRgb);
+
+      const palette = (!cfg.rgb && cfg.multiColorFade) ? parseFadePalette(cfg.fadeColors) : null;
+
+      if (palette && palette.length > 1) {
+        const lineDist = Math.hypot(st.x - cfg.centerX, st.y - cfg.centerY);
+        if (lineDist > 0.5) {
+          const grad = ctx.createLinearGradient(cfg.centerX, cfg.centerY, st.x, st.y);
+          palette.forEach((c, idx) => {
+            const stop = idx / (palette.length - 1);
+            grad.addColorStop(stop, `rgba(${c.r}, ${c.g}, ${c.b}, 0.95)`);
+          });
+          ctx.strokeStyle = grad;
+        } else {
+          const c = palette[palette.length - 1];
+          ctx.strokeStyle = `rgba(${c.r}, ${c.g}, ${c.b}, 0.95)`;
+        }
+      } else {
+        ctx.strokeStyle = `rgba(${activeRgb.r}, ${activeRgb.g}, ${activeRgb.b}, 0.95)`;
+      }
+
+      ctx.lineWidth = Math.max(1, cfg.lineThickness);
+      ctx.lineCap = "round";
+
+      ctx.beginPath();
+      ctx.moveTo(cfg.centerX, cfg.centerY);
+      ctx.lineTo(st.x, st.y);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawStickHead(st, cfg, isClicked, now) {
+      const sizePx = Math.max(2, cfg.dotSize * 2);
+
+      const offsetX = st.x - cfg.centerX;
+      const offsetY = st.y - cfg.centerY;
+      const dist = Math.hypot(offsetX, offsetY);
+      const normMag = cfg.maxDistance > 0 ? Math.min(1, dist / cfg.maxDistance) : 0;
+
+      ctx.save();
+      ctx.translate(st.x, st.y);
+
+      if (cfg.stickTilt && normMag > 0.001) {
+        const threshold = Math.max(0, Math.min(0.95, cfg.tiltThreshold ?? 0));
+        if (normMag > threshold) {
+          const activeRatio = (normMag - threshold) / (1 - threshold);
+          const strength = Math.max(0, Math.min(0.85, cfg.tiltStrength ?? 0.35));
+          const squash = 1 - activeRatio * strength;
+          const angle = Math.atan2(offsetY, offsetX);
+
+          ctx.rotate(angle);
+          ctx.scale(squash, 1);
+          ctx.rotate(-angle);
+        }
+      }
+
+      if (cfg.useStickImage) {
+        const preferredUrl = isClicked
+          ? (cfg.clickStickImageUrl || cfg.stickImageUrl)
+          : (cfg.stickImageUrl || cfg.clickStickImageUrl);
+        const img = getCachedImage(preferredUrl);
+
+        if (img) {
+          ctx.drawImage(img, -cfg.dotSize, -cfg.dotSize, sizePx, sizePx);
+          ctx.restore();
+          return;
+        }
+      }
+
+      const dotRgb = resolveColorForMode(cfg, isClicked, now, "dot", 1);
+      applyGlow(cfg, now, dotRgb);
+
+      ctx.fillStyle = `rgb(${dotRgb.r}, ${dotRgb.g}, ${dotRgb.b})`;
+      ctx.beginPath();
+      ctx.arc(0, 0, cfg.dotSize, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function renderStick(gp, cfg, st, now) {
+      let ax = gp && gp.axes ? applyDeadzone(gp.axes[cfg.axisX] || 0, cfg.deadzone) : 0;
+      let ay = gp && gp.axes ? applyDeadzone(gp.axes[cfg.axisY] || 0, cfg.deadzone) : 0;
+
+      const mag = Math.hypot(ax, ay);
+      if (mag > 1) {
+        ax /= mag;
+        ay /= mag;
+      }
+
+      const targetX = cfg.centerX + ax * cfg.maxDistance;
+      const targetY = cfg.centerY + ay * cfg.maxDistance;
+      const isClicked = isButtonPressed(gp, cfg.clickButtonIndex);
+      const activeTrailRgb = resolveColorForMode(cfg, isClicked, now, "trail", 1);
+
+      const useFixedLine = Boolean(cfg.fixedLine);
+
+      if (st.x === null || st.y === null) {
+        st.x = targetX;
+        st.y = targetY;
+      }
+
+      if (useFixedLine) {
+        st.x += (targetX - st.x) * cfg.smoothing;
+        st.y += (targetY - st.y) * cfg.smoothing;
+        st.points = [];
+        drawFixedLine(st, cfg, activeTrailRgb, now);
+      } else {
+        pushSmoothedPoints(st, targetX, targetY, now, cfg, activeTrailRgb);
+        st.points = st.points.filter(p => (now - p.born) < p.lifeMs);
+        drawBrushRibbon(st.points, now, cfg, activeTrailRgb);
+      }
+
+      drawStickHead(st, cfg, isClicked, now);
+    }
+
+    function loop(now) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const gp = getActiveGamepad();
+
+      renderStick(gp, SETTINGS.left, state.left, now);
+      renderStick(gp, SETTINGS.right, state.right, now);
+
+      requestAnimationFrame(loop);
+    }
+
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
