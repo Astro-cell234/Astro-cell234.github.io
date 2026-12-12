@@ -82,4 +82,37 @@
 .xbox .face.left  { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-leftdpad-pressed.png); }
 .xbox .face.right { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-rightdpad-pressed.png); }
 
+
+.xbox .triggers, .xbox .bumpers, .xbox .arrows, .xbox .abxy, .xbox .sticks, .xbox .dpad,
+.xbox .trigger, .xbox .bumper, .xbox .quadrant, .xbox .back, .xbox .start,
+.xbox .button, .xbox .face {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 1000px !important;
+    height: 600px !important;
+    margin: 0 !important;
+    float: none !important;
+    transform: none !important;
+    background-position: 0 0 !important;
+    background-size: 100% 100% !important;
+    background-repeat: no-repeat !important;
+}
+
+
+.controller.xbox .stick {
+    width: 1000px;
+    height: 600px;
+    background-position: 0 0;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    opacity: 1;
+}
+.controller.xbox .stick.left,
+.controller.xbox .stick.right {
+    top: 0;
+    left: 0;
+}
 /*END Xbox One Controller Styling*/
