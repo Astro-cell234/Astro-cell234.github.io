@@ -13,9 +13,6 @@
 }
 
 
-.xbox.half {
-    margin-top: -300px !important;
-}
 
 .xbox.white        { background-image: url(xbox-assets/base-white.svg); }
 .xbox.disconnected { background-image: url(xbox-assets/disconnected.svg); }
@@ -115,4 +112,18 @@
     top: 0;
     left: 0;
 }
+.controller.xbox .stick {
+    width: 1000px;
+    height: 600px;
+    background-position: 0 0;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    opacity: 1;
+}
+
+.controller.xbox .stick.left  { background-image: url(xbox-assets/stick-left.png); }
+.controller.xbox .stick.right { background-image: url(xbox-assets/stick-right.png); }
+
+.controller.xbox .stick.left.pressed  { background-image: url(xbox-assets/stick-left-pressed.png); }
+.controller.xbox .stick.right.pressed { background-image: url(xbox-assets/stick-right-pressed.png); }
 /*END Xbox One Controller Styling*/
