@@ -50,8 +50,8 @@
 .xbox .trigger.right { background-image: url(SANCTIFIED-RTPRESSED.png); }
 
 /* Bumpers */
-.xbox .bumper.left  { background-image: url(SANCTIFIED-LB-PRESSED.png); }
-.xbox .bumper.right { background-image: url(SANCTIFIED-RB-PRESSED.png); }
+.xbox .bumper.left  { background-image: url(SANCTIFIED-LEFTBUMP-PRESSED.png); }
+.xbox .bumper.right { background-image: url(SANCTIFIED-RIGHTBUMP-PRESSED.png); }
 
 /* Player quadrants */
 .xbox .p0 { background-image: url(xbox-assets/quadrant-1.svg); }
