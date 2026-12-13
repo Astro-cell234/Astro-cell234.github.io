@@ -261,5 +261,57 @@
 .xbox {
     background: no-repeat center;
 }
+/* BEGIN Press Fade */
+.xbox .bumper,
+.xbox .trigger,
+.xbox .back,
+.xbox .start,
+.xbox .face,
+.xbox .button::after,
+.xbox .stick::after {
+    transition: opacity 0.15s ease;
+}
 
+/* Smooth 5px drop on ABXY */
+.xbox .button {
+    transition: margin-top 0.15s ease;
+}
+
+/* ABXY and sticks: stack the pressed image on top so it can fade in */
+.xbox .button::after,
+.xbox .stick::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: inherit;
+    background-repeat: inherit;
+    opacity: 0;
+}
+
+.xbox .button::after {
+    background-position-x: inherit;
+    background-position-y: -48px;
+}
+
+.xbox .stick::after {
+    background-position: 0 0;
+}
+
+.xbox .button.pressed::after,
+.xbox .stick.pressed::after {
+    opacity: 1;
+}
+
+/* Keep the unpressed image underneath */
+.xbox .button.pressed {
+    background-position-y: 0;
+}
+
+.xbox .stick.pressed {
+    background-position: -85px 0;
+}
+/* END Press Fade */
 /*END Xbox One Controller Styling*/
