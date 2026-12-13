@@ -9,7 +9,7 @@
     width: 1000px;
     height: 600px;
     overflow: hidden;
-    background: url(ezgif.com-webp-maker.webp) no-repeat 0 0 / 100% 100%;
+    background: url(SANCTIFIED-BASE.png) no-repeat 0 0 / 100% 100%;
 }
 
 
@@ -46,12 +46,12 @@
 .xbox .pressed { opacity: 1; }
 
 /* Triggers */
-.xbox .trigger.left  { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-lt-pressed.png); }
-.xbox .trigger.right { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-rt-pressed.png); }
+.xbox .trigger.left  { background-image: url(SANCTIFIED-LTPRESSED.png); }
+.xbox .trigger.right { background-image: url(SANCTIFIED-RTPRESSED.png); }
 
 /* Bumpers */
-.xbox .bumper.left  { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-lb-pressed.png); }
-.xbox .bumper.right { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-rb-pressed.png); }
+.xbox .bumper.left  { background-image: url(SANCTIFIED-LBPRESSED.png); }
+.xbox .bumper.right { background-image: url(SANCTIFIED-RBPRESSED.png); }
 
 /* Player quadrants */
 .xbox .p0 { background-image: url(xbox-assets/quadrant-1.svg); }
@@ -60,24 +60,24 @@
 .xbox .p3 { background-image: url(xbox-assets/quadrant-4.svg); }
 
 /* Back / Start */
-.xbox .back  { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-select.png); }
-.xbox .start { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-start.png); }
+.xbox .back  { background-image: url(SANCTIFIED-SELECTPRESSED.png); }
+.xbox .start { background-image: url(SANCTIFIED-STARTPRESSED.png); }
 
 /* Face buttons */
-.xbox .a { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-A-pressed.png); }
-.xbox .b { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-B-pressed.png); }
-.xbox .x { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-X-pressed.png); }
-.xbox .y { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-Y-pressed.png); }
+.xbox .a { background-image: url(SANCTIFIED-APRESSED.png); }
+.xbox .b { background-image: url(SANCTIFIED-BPRESSED.png); }
+.xbox .x { background-image: url(SANCTIFIED-XPRESSED.png); }
+.xbox .y { background-image: url(SANCTIFIED-YPRESSED.png); }
 
 /* Sticks */
 .xbox .stick.left  { background-image: url(xbox-assets/stick-left.svg); }
 .xbox .stick.right { background-image: url(xbox-assets/stick-right.svg); }
 
 /* D-pad */
-.xbox .face.up    { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-updpad-pressed.png); }
-.xbox .face.down  { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-downdpad-pressed.png); }
-.xbox .face.left  { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-leftdpad-pressed.png); }
-.xbox .face.right { background-image: url(8K-TARANTULA-BASE-STYING-MIKEY-rightdpad-pressed.png); }
+.xbox .face.up    { background-image: url(SANCTIFIED-UPDPAD.png); }
+.xbox .face.down  { background-image: url(SANCTIFIED-DOWNDPAD.png); }
+.xbox .face.left  { background-image: url(SANCTIFIED-LEFTDPAD.png); }
+.xbox .face.right { background-image: url(SANCTIFIED-RIGHTDPAD.png); }
 
 
 .xbox .triggers, .xbox .bumpers, .xbox .arrows, .xbox .abxy, .xbox .sticks, .xbox .dpad,
